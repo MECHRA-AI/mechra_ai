@@ -28,3 +28,14 @@ test('Next.js browser prefetch payload URLs resolve on static hosting',async()=>
     await fs.access(path.join(output,route.slice(1),'__next.'+route.slice(1).replaceAll('/','.')+'.__PAGE__.txt'));
   }
 });
+
+test('homepage and token page publish the exact official CA and matching explorer link',async()=>{
+  const address='0xB1BB14B077690995cDcA7EE3886f15415A72ad52';
+  for(const route of ['/','/token']){
+    const html=await fs.readFile(fileFor(route),'utf8');
+    assert.ok(html.includes(address),route);
+    assert.ok(html.includes(`href="https://elysium.kinetiq.xyz/address/${address}"`),route);
+    assert.ok(html.includes('Copy official MECHRA contract address'),route);
+    assert.doesNotMatch(html,/CONTRACT DEPLOYMENT PENDING|TOKEN DEPLOYMENT PENDING/);
+  }
+});

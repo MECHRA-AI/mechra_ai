@@ -54,7 +54,7 @@ export default function Architecture() {
             ))}
           </div>
           <p className="preview-note">
-            Architecture preview. Elysium contracts are not deployed.
+            Architecture preview. Elysium fleet contracts are not deployed.
           </p>
           <Link className="btn ghost" href="/docs">
             Read the developer documentation

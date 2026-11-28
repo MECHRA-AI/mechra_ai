@@ -119,7 +119,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
             "Connect your browser wallet to explore the Elysium experience."}
         </p>
         <p className="preview-note">
-          Contract deployment is pending. Fleet management, staking, and burns
+          Fleet contract deployment is pending. Fleet management, staking, and burns
           are previews.
         </p>
         {error && (
