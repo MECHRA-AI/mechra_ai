@@ -20,15 +20,24 @@ export const metadata: Metadata = {
     title: `${brand.name} · Money for Physical AI on Elysium`,
     description: 'Machine wallets, identity, and spending policies on Elysium. Powered by $MECHRA.',
     type: 'website',
+    images: [{ url: brand.tokenImage, width: 1254, height: 1254, alt: 'MECHRA token logo' }],
   },
   twitter: {
     card: 'summary',
+    images: [brand.tokenImage],
     site: brand.xHandle,
     creator: brand.xHandle,
     title: `${brand.name} · Money for Physical AI on Elysium`,
     description: 'Machine wallets, identity, and spending policies on Elysium. Powered by $MECHRA.',
   },
-  icons: { icon: "/favicon.ico" },
+  icons: {
+    icon: [
+      { url: '/brand/mechra-icon-32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/brand/mechra-icon-192.png', type: 'image/png', sizes: '192x192' },
+    ],
+    shortcut: '/brand/mechra-icon-32.png',
+    apple: { url: '/brand/mechra-apple-touch-icon.png', sizes: '180x180' },
+  },
   robots: { index: false, follow: false },
 };
 export const viewport: Viewport = {
@@ -61,7 +70,7 @@ export default function RootLayout({
               <div className="footer-row">
                 <span className="footer-brand">
                   <img
-                    src="/brand/heph-mark.png"
+                    src={brand.tokenImage}
                     width="20"
                     height="20"
                     alt=""

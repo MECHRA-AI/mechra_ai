@@ -72,7 +72,6 @@ for (const file of files) {
 await fs.writeFile('src/content/pages.json', JSON.stringify(content, null, 2));
 const home = await fs.readFile('reference/index.html', 'utf8');
 await fs.writeFile('src/content/footer.html', adapt(home.match(/<footer[\s\S]*?<\/footer>/)[0]));
-await fs.copyFile('reference/heph-mark.png', 'public/brand/heph-mark.png');
-await fs.copyFile('reference/favicon.ico', 'public/favicon.ico');
+// Keep the current MECHRA logo and favicon; reference assets belong to the old brand.
 await fs.copyFile('reference/8bb9926ccc7617f9.css', 'src/styles/reference.css');
 console.log(`Prepared ${Object.keys(content).length} pages.`);

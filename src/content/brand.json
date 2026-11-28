@@ -2,6 +2,7 @@
   "name": "mechra.xyz",
   "protocol": "MECHRA",
   "ticker": "MECHRA",
+  "tokenImage": "/brand/mechra-token.png",
   "url": "https://mechra.xyz",
   "xUrl": "https://x.com/mechra_ai",
   "xHandle": "@mechra_ai"

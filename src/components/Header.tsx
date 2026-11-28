@@ -101,7 +101,7 @@ export default function Header() {
           <Link href="/" className="logo" aria-label="MECHRA home">
             <div className="logo-badge">
               <img
-                src="/brand/heph-mark.png"
+                src={brand.tokenImage}
                 width="24"
                 height="24"
                 alt=""
