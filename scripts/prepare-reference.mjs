@@ -51,7 +51,14 @@ const adapt = (html) => html
   .replace(/<script[\s\S]*?<\/script>/g, '')
   .replace(/\s(?:value|checked)="[^"]*"/g, '')
   .replace(/\snoValidate=""/g, '')
-  .replace(/class="([^"]*\bswarm-target\b[^"]*)"/g, (_, c) => `class="${c} swarm-revealed"`);
+  .replace(/class="([^"]*\bswarm-target\b[^"]*)"/g, (_, c) => `class="${c} swarm-revealed"`)
+  .replaceAll('HEPH - Hook for Embodied Physical Hardware', 'MECHRA · Machine Economy on Elysium')
+  .replaceAll('HEPH', 'MECHRA')
+  .replaceAll('https://x.com/heph_ai', 'https://x.com/mechra_ai')
+  .replaceAll('https://www.hephfleet.tech', 'https://mechra.xyz')
+  .replaceAll('https://api.hephfleet.tech', 'https://api.mechra.xyz')
+  .replaceAll('heph_ai', 'mechra_ai')
+  .replaceAll('hephfleet.tech', 'mechra.xyz');
 
 const files = (await fs.readdir('reference')).filter(x => x.endsWith('.html') && x !== 'readable.html');
 const content = {};

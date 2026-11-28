@@ -25,7 +25,7 @@ export default function PilotForm() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "heph-elysium-pilot.json";
+    a.download = "mechra-elysium-pilot.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setSaved(true);

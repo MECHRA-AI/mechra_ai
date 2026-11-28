@@ -1,17 +1,33 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
+import brand from "@/content/brand.json";
 import { WalletProvider } from "@/components/Wallet";
 import "@/styles/reference.css";
 import "@/styles/app.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(brand.url),
+  applicationName: brand.name,
   title: {
-    default: "HEPH · Money for Physical AI on Elysium",
-    template: "%s · HEPH Elysium",
+    default: "MECHRA · Money for Physical AI on Elysium",
+    template: "%s · MECHRA Elysium",
   },
   description:
-    "An Elysium edition of HEPH. Wallets for robots, drones, and EV chargers, with machine identity, hard spending limits, and operator control.",
+    "An Elysium edition of MECHRA. Wallets for robots, drones, and EV chargers, with machine identity, hard spending limits, and operator control.",
+  openGraph: {
+    siteName: brand.name,
+    title: `${brand.name} · Money for Physical AI on Elysium`,
+    description: 'Machine wallets, identity, and spending policies on Elysium. Powered by $MECHRA.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    site: brand.xHandle,
+    creator: brand.xHandle,
+    title: `${brand.name} · Money for Physical AI on Elysium`,
+    description: 'Machine wallets, identity, and spending policies on Elysium. Powered by $MECHRA.',
+  },
   icons: { icon: "/favicon.ico" },
   robots: { index: false, follow: false },
 };
@@ -50,7 +66,7 @@ export default function RootLayout({
                     height="20"
                     alt=""
                   />
-                  HEPH · Money for Physical AI · © 2026
+                  MECHRA · Money for Physical AI · © 2026
                 </span>
                 <div>
                   {[
@@ -67,6 +83,7 @@ export default function RootLayout({
                       {label}
                     </Link>
                   ))}
+                  <a href={brand.xUrl} target="_blank" rel="noopener noreferrer" aria-label={`Follow ${brand.xHandle} on X`}>X</a>
                 </div>
               </div>
               <div className="footer-row footer-meta">

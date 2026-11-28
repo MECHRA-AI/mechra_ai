@@ -28,7 +28,7 @@ export default function ReferencePage({ path }: { path: string }) {
         return (
           <div className="hero-ca-bar">
             <div className="hero-ca-left">
-              <span className="hero-ca-label">$HEPH · ELYSIUM</span>
+              <span className="hero-ca-label">$MECHRA · ELYSIUM</span>
               <span className="hero-ca-address">
                 CONTRACT DEPLOYMENT PENDING
               </span>
@@ -43,8 +43,8 @@ export default function ReferencePage({ path }: { path: string }) {
         const label = textOf(node);
         if (/connect.*wallet/i.test(label))
           return <WalletButton className={className}>{label}</WalletButton>;
-        if (/TOKEN LIST SCHEMA/i.test(label) && path === '/token') return <details className="card"><summary className="cap" style={{cursor:'pointer'}}>TOKEN LIST SCHEMA</summary><pre style={{whiteSpace:'pre-wrap',marginTop:16}}>{JSON.stringify({name:'HEPH Elysium',version:{major:1,minor:0,patch:0},tokens:[],extensions:{chainId:99901,status:'deployment-pending'}},null,2)}</pre></details>;
-        if (/ADD \$HEPH TO WALLET/i.test(label) && path === '/token') return <button className="btn ghost" disabled title="Elysium token deployment pending">TOKEN DEPLOYMENT PENDING</button>;
+        if (/TOKEN LIST SCHEMA/i.test(label) && path === '/token') return <details className="card"><summary className="cap" style={{cursor:'pointer'}}>TOKEN LIST SCHEMA</summary><pre style={{whiteSpace:'pre-wrap',marginTop:16}}>{JSON.stringify({name:'MECHRA Elysium',version:{major:1,minor:0,patch:0},tokens:[],extensions:{chainId:99901,status:'deployment-pending'}},null,2)}</pre></details>;
+        if (/ADD \$MECHRA TO WALLET/i.test(label) && path === '/token') return <button className="btn ghost" disabled title="Elysium token deployment pending">TOKEN DEPLOYMENT PENDING</button>;
         if (/COPY ADDRESS|ADD ELYSIUM|COPY$/i.test(label) && path === "/token")
           return <span className="cap hot">DEPLOYMENT PENDING</span>;
       }

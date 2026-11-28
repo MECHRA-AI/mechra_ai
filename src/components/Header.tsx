@@ -3,11 +3,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { WalletButton } from "./Wallet";
+import brand from '@/content/brand.json';
 
 const links = [
   ["/#rules", "Protocol"],
   ["/#tiers", "Tiers"],
-  ["/token", "$HEPH"],
+  ["/token", "$MECHRA"],
   ["/map", "Map"],
   ["/passport", "Passport"],
   ["/anamnesis", "Memory"],
@@ -97,7 +98,7 @@ export default function Header() {
     <>
       <header id="hd" className={`heph-header ${menu ? "open" : ""}`}>
         <div className="wrap">
-          <Link href="/" className="logo" aria-label="HEPH home">
+          <Link href="/" className="logo" aria-label="MECHRA home">
             <div className="logo-badge">
               <img
                 src="/brand/heph-mark.png"
@@ -107,7 +108,7 @@ export default function Header() {
                 className="logo-mark"
               />
             </div>
-            <span>HEPH</span>
+            <span>MECHRA</span>
           </Link>
           <nav
             id="nv"
@@ -124,6 +125,7 @@ export default function Header() {
                 {label}
               </Link>
             ))}
+            <a href={brand.xUrl} target="_blank" rel="noopener noreferrer" aria-label={`Follow ${brand.xHandle} on X`}>X</a>
           </nav>
           <div className="acts">
             <WalletButton />

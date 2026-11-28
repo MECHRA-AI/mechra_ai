@@ -33,7 +33,7 @@ Theme selection and persistence, responsive navigation, EIP-1193 browser-wallet 
 
 ## Integration boundary
 
-This is a UI/UX fork. **No HEPH contracts have been supplied for Elysium.** The original chain's contract addresses and verified-activity claims are not reused as Elysium deployments. Map nodes and passports are illustrative/reference data. Staking, burn tracking, fleet operations, partner submissions, and memory anchoring require actual deployment addresses and services. The pilot form downloads a local JSON brief; it does not submit an application. Wallet actions request an account/network connection only and never initiate a transaction or message signature.
+This is a UI/UX fork. **No MECHRA contracts have been supplied for Elysium.** The original chain's contract addresses and verified-activity claims are not reused as Elysium deployments. Map nodes and passports are illustrative/reference data. Staking, burn tracking, fleet operations, partner submissions, and memory anchoring require actual deployment addresses and services. The pilot form downloads a local JSON brief; it does not submit an application. Wallet actions request an account/network connection only and never initiate a transaction or message signature.
 
 The original protocol copy, pricing, USDG examples, and proposed architecture are retained as design content, not confirmation of Elysium integrations. Confirm stablecoin support, launch venue, RPC/explorer endpoints, and deployment parameters before enabling production services. Override the public development RPC with `NEXT_PUBLIC_ELYSIUM_RPC_URL` at build time when needed.
 
@@ -44,3 +44,5 @@ Inspected the public homepage, linked primary pages, nested documentation/passpo
 The ignored `reference/` directory contains the downloaded inspection material. `scripts/prepare-reference.mjs` and `scripts/port-scene.mjs` document the conversion; they are not required for normal development or production builds. Source attribution does not establish a license to the original branding or content; retain appropriate permission for your intended use.
 
 Windows static exports include a postbuild normalization for Next.js prefetch filenames; browser navigation is checked against the exported payloads.
+
+Site identity: **mechra.xyz**. Token ticker: **$MECHRA**. X: https://x.com/mechra_ai. Brand metadata is centralized in `src/content/brand.json`.

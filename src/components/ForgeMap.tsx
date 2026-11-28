@@ -9,7 +9,7 @@ const colors: Record<string, string> = {
   Gold: "#b47818",
 };
 const machines = Array.from({ length: 38 }, (_, i) => ({
-  id: `HEPH-${String(i + 1).padStart(3, "0")}`,
+  id: `MECHRA-${String(i + 1).padStart(3, "0")}`,
   type: types[i % 4],
   tier: tiers[i % 3],
   cap: 50,

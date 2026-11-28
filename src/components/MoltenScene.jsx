@@ -64,7 +64,7 @@ export default function MoltenScene() {
           } catch (e) {
             return (
               console.warn(
-                "[HEPH] WebGL unavailable, skipping 3D background",
+                "[MECHRA] WebGL unavailable, skipping 3D background",
                 e,
               ),
               null
