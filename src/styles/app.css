@@ -1,0 +1,402 @@
+/* Behavior and accessible interaction layers over the reference design tokens. */
+.memory-inspector{padding:clamp(20px,3.5vw,32px);border-color:var(--hot)}
+.inspector-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--ln);padding-bottom:16px}
+.inspector-output{font:13px/1.7 var(--m);white-space:pre-wrap;overflow-wrap:anywhere;margin:20px 0;min-height:140px;color:var(--mut)}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.page-runtime {
+  position: relative;
+  z-index: 1;
+}
+.theme-dots,
+.theme-swatch {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.theme-dots i,
+.theme-swatch i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1px solid currentColor;
+}
+.theme-dots i:nth-child(2),
+.theme-swatch i:nth-child(2) {
+  background: var(--mut);
+}
+.theme-dots i:nth-child(3),
+.theme-swatch i:nth-child(3) {
+  background: var(--hot);
+}
+.forge-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  background: var(--bg-card, var(--bg));
+  color: var(--ink);
+  border: 1px solid var(--ln);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 36px;
+  width: min(600px, calc(100% - 32px));
+  max-height: 85dvh;
+  overflow: auto;
+  font-family: var(--s);
+}
+.forge-dialog::backdrop {
+  background: #0008;
+  backdrop-filter: blur(6px);
+}
+.forge-dialog h3 {
+  font: 900 clamp(30px, 5vw, 46px)/1.05 var(--d);
+  text-transform: uppercase;
+  margin: 14px 0;
+}
+.forge-dialog p {
+  line-height: 1.65;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 28px;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+}
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.theme-dialog {
+  width: min(780px, calc(100% - 32px));
+}
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 24px;
+}
+.theme-option {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--ln);
+  padding: 14px;
+  text-transform: capitalize;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  font: 14px var(--m);
+}
+.theme-option:hover,
+.theme-option[aria-pressed="true"] {
+  border-color: var(--hot);
+  box-shadow: inset 0 -2px var(--hot);
+}
+.preview-note {
+  color: var(--mut);
+  font: 14px/1.6 var(--m);
+  margin: 16px 0;
+}
+.wallet-error {
+  color: var(--hot);
+}
+.network-preview {
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid var(--ln);
+  padding: 8px 0;
+  font: 12px/1.6 var(--m);
+  letter-spacing: 0.04em;
+  color: var(--mut);
+  background: var(--bg);
+}
+.estimator-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+.pilot-icon {
+  font-size: 36px;
+  color: var(--hot);
+  line-height: 1;
+  display: block;
+  margin-bottom: 18px;
+}
+.pilot-machine-title,
+.pilot-machine-tag {
+  display: block;
+}
+.pilot-machine-grid {
+  margin-bottom: 24px;
+}
+.field textarea {
+  display: block;
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--ln);
+  padding: 12px;
+  font: 16px var(--s);
+}
+.field input {
+  font-size: 16px;
+}
+.architecture summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  cursor: pointer;
+  list-style: none;
+}
+.architecture summary::-webkit-details-marker {
+  display: none;
+}
+.architecture h3 {
+  font: 900 28px var(--d);
+  text-transform: uppercase;
+  margin: 0;
+}
+.architecture .g {
+  margin-top: 28px;
+}
+.architecture[open] .architecture-toggle {
+  font-size: 0;
+}
+.architecture[open] .architecture-toggle:after {
+  content: "COLLAPSE DETAILS [−]";
+  font-size: 12px;
+}
+.architecture h4 {
+  font: 700 18px var(--s);
+  margin-bottom: 10px;
+}
+.map-machine-list {
+  display: flex;
+  gap: 6px;
+  overflow: auto;
+  padding: 14px;
+  border-top: 1px solid var(--ln);
+}
+.map-machine-list .pill {
+  flex-shrink: 0;
+  font-size: 11px;
+}
+#cl {
+  display: block;
+  width: 100%;
+  height: 480px;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.map-selected {
+  font: 900 40px var(--d);
+  margin-block: 8px 20px;
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.footer-meta {
+  margin-top: 20px;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+}
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 20px;
+  z-index: 100;
+  transform: translateY(-150%);
+  background: var(--hot);
+  color: var(--ink);
+  padding: 16px;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+.reveal-on-scroll {
+  transition:
+    opacity 0.65s ease,
+    translate 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.15;
+  translate: 0 20px;
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+.swarm-target.swarm-revealed {
+  animation: forge-assemble 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes forge-assemble {
+  from {
+    filter: blur(3px);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    filter: blur(0);
+    clip-path: inset(0);
+  }
+}
+.mobile-backdrop {
+  position: fixed;
+  inset: var(--hh) 0 0;
+  z-index: 18;
+  background: #0005;
+  backdrop-filter: blur(3px);
+}
+.forge-swarm {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  overflow: hidden;
+}
+.forge-agent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  filter: drop-shadow(0 2px 3px #0004);
+  will-change: transform;
+}
+.forge-agent-label {
+  font: 700 10px/1.5 var(--m);
+  background: var(--agent-color);
+  color: #111;
+  padding: 1px 5px;
+  margin-top: 7px;
+}
+.forge-agent-label small {
+  display: block;
+  background: var(--bg-card);
+  color: var(--agent-color);
+  font: 500 9px var(--m);
+  margin: 3px -5px -1px;
+  padding: 3px 5px;
+}
+.swarm-controls {
+  position: fixed;
+  right: 24px;
+  bottom: 20px;
+  z-index: 19;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid var(--ink);
+  background: var(--bg-card);
+  box-shadow: 3px 3px 0 var(--ln);
+  font: 10px var(--m);
+}
+.swarm-controls button {
+  font: 10px var(--m);
+  border: 1px solid var(--ln);
+  padding: 2px 5px;
+  cursor: pointer;
+  color: var(--mut);
+}
+.swarm-controls button:hover {
+  border-color: var(--hot);
+  color: var(--hot);
+}
+.swarm-light {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: var(--hot);
+  box-shadow: 0 0 8px var(--hot);
+}
+.swarm-light.paused {
+  box-shadow: none;
+  background: var(--mut);
+}
+@media (max-width: 640px) {
+  .forge-agent:nth-child(n + 3) {
+    display: none;
+  }
+  .forge-agent-label {
+    font-size: 8px;
+  }
+  .swarm-controls {
+    right: 10px;
+    bottom: 10px;
+    font-size: 9px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge-swarm,
+  .swarm-controls {
+    display: none;
+  }
+}
+@media (min-width: 1201px) {
+  .mobile-backdrop {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .theme-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .forge-dialog {
+    padding: 28px 20px;
+  }
+  .theme-option {
+    padding: 10px;
+    font-size: 12px;
+  }
+  #cl {
+    height: 400px;
+  }
+  .architecture summary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-ca-address {
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    translate: none;
+  }
+}

@@ -1,0 +1,19 @@
+'use client';
+import {useState} from 'react';
+export default function MemoryInspector(){
+  const [mode,setMode]=useState('machine');const [machine,setMachine]=useState('HEPH-REF-001');const [jsonl,setJsonl]=useState('');const [advanced,setAdvanced]=useState(false);const [busy,setBusy]=useState(false);const [result,setResult]=useState('Select a reference machine, or paste a JSONL export to inspect it locally.');
+  async function inspect(){
+    if(mode==='machine'){setResult(`${machine || 'Machine'}: Elysium registry and anchoring contracts are not configured. On-chain verification is unavailable in this preview.`);return;}
+    setBusy(true);
+    try{
+      if(!jsonl.trim())throw Error('Paste a JSONL export or choose a file first.');
+      if(jsonl.length>2_000_000)throw Error('Use an export smaller than 2 MB.');
+      const lines=jsonl.split(/\r?\n/).filter(line=>line.trim());
+      lines.forEach((line,i)=>{let value;try{value=JSON.parse(line);}catch{throw Error(`Line ${i+1} is not valid JSON.`);}if(!value||typeof value!=='object'||Array.isArray(value))throw Error(`Line ${i+1} must contain a JSON object.`);});
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(jsonl));
+      const fingerprint=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+      setResult(`LOCAL INSPECTION COMPLETE\n${lines.length} valid JSON records\n\nSHA-256 file fingerprint:\n${fingerprint}\n\nThis checks JSON structure and file identity. HEPH hash-chain signatures and Elysium anchoring have not been verified.`);
+    }catch(e){setResult(e instanceof Error?e.message:'Unable to inspect export.');}finally{setBusy(false);}
+  }
+  return <section id="verify-yourself" className="card memory-inspector"><div className="inspector-header"><span className="cap hot">MEMORY INSPECTOR · IN-BROWSER AUDITOR</span><div className="pills">{[['machine','BY MACHINE ID / ALIAS'],['export','PASTE / UPLOAD JSONL EXPORT']].map(([value,label])=><button key={value} className="pill" aria-pressed={mode===value} onClick={()=>{setMode(value);setResult('Ready for inspection.');}}>{label}</button>)}</div></div><p className="preview-note">Inspect local exports in your browser. On-chain proof verification requires the Elysium deployment.</p><div className="split"><div className="panel"><div className="cap">TARGET CONFIGURATION</div>{mode==='machine'?<><div className="pills">{['001','002','003'].map(id=><button key={id} className="pill" aria-pressed={machine===`HEPH-REF-${id}`} onClick={()=>setMachine(`HEPH-REF-${id}`)}>REF-{id}</button>)}</div><label className="field">Machine ID or Passport Alias<input value={machine} onChange={e=>setMachine(e.target.value)} placeholder="HEPH-REF-001 or 0x…"/></label><button className="cap" onClick={()=>setAdvanced(v=>!v)} aria-expanded={advanced}> {advanced?'▾':'▸'} Advanced Settings: Anchor Address Override</button>{advanced&&<label className="field">Anchor address<input placeholder="Elysium contract address" pattern="0x[a-fA-F0-9]{40}"/></label>}</>:<><label className="field">JSONL export<textarea rows={8} value={jsonl} onChange={e=>setJsonl(e.target.value)} placeholder={'{"sequence":1,"action":"charge"}\n{"sequence":2,"action":"payment"}'}/></label><label className="field">Or choose a local file<input type="file" accept=".jsonl,.ndjson,.json,.txt" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>2_000_000){setResult('Use an export smaller than 2 MB.');return;}setJsonl(await file.text());}}/></label></>}<button className="btn" style={{marginTop:20,width:'100%'}} disabled={busy} onClick={inspect}>{busy?'INSPECTING…':mode==='machine'?'RUN CRYPTOGRAPHIC VERIFY':'INSPECT LOCAL EXPORT'}</button></div><div className="panel"><div className="cap">AUDIT PROOF MONITOR</div><pre className="inspector-output" role="status">{result}</pre><div className="cap">STATUS: CLIENT-SIDE · ANCHORING PENDING</div></div></div></section>;
+}
